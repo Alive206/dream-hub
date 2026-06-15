@@ -1,0 +1,32 @@
+Name: dream-api
+Host: 0.0.0.0
+Port: 8888
+
+Storage:
+  FilePath: "data/dream_records.json"
+
+MySQL:
+  Enabled: false
+  Host: "127.0.0.1"
+  Port: 3306
+  User: "root"
+  Password: ""
+  Database: "dream"
+  Charset: "utf8mb4"
+  AutoMigrate: false
+
+MinIO:
+  Enabled: false
+  Endpoint: "127.0.0.1:9000"
+  AccessKey: "minioadmin"
+  SecretKey: "minioadmin"
+  Bucket: "dream"
+  UseSSL: false
+  Region: ""
+  PublicBaseURL: ""
+  EnsureBucket: true
+
+AI:
+  ImageEndpoint: "https://example-image-api.local/generate"
+  LLMEndpoint: "https://example-llm-api.local/analyze"
+  APIKey: "${AI_API_KEY}"

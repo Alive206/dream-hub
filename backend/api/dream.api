@@ -1,0 +1,134 @@
+syntax = "v1"
+
+type (
+	DreamIdPath {
+		DreamId string `path:"dreamId"`
+	}
+
+	DreamAnalysis {
+		Summary  string   `json:"summary"`
+		Symbols  []string `json:"symbols"`
+		Emotions []string `json:"emotions"`
+		Advice   string   `json:"advice"`
+	}
+
+	OkResponse {
+		Ok bool `json:"ok"`
+	}
+
+	CreateDreamRequest {
+		Title       string   `json:"title,optional"`
+		Content     string   `json:"content"`
+		EmotionTags []string `json:"emotionTags,optional"`
+		SceneTags   []string `json:"sceneTags,optional"`
+	}
+
+	CreateDreamResponse {
+		DreamID   string `json:"dreamId"`
+		TaskID    string `json:"taskId"`
+		Status    string `json:"status"`
+		CreatedAt string `json:"createdAt"`
+	}
+
+	DreamStatusResponse {
+		DreamID        string `json:"dreamId"`
+		Status         string `json:"status"`
+		ImageStatus    string `json:"imageStatus"`
+		AnalysisStatus string `json:"analysisStatus"`
+		UpdatedAt      string `json:"updatedAt"`
+	}
+
+	DreamDetailResponse {
+		DreamID   string        `json:"dreamId"`
+		Title     string        `json:"title"`
+		Content   string        `json:"content"`
+		ImageURL  string        `json:"imageUrl"`
+		Analysis  DreamAnalysis `json:"analysis"`
+		Status    string        `json:"status"`
+		CreatedAt string        `json:"createdAt"`
+	}
+
+	ListDreamsRequest {
+		Page     int `form:"page,optional"`
+		PageSize int `form:"pageSize,optional"`
+	}
+
+	DreamListItem {
+		DreamID      string `json:"dreamId"`
+		Title        string `json:"title"`
+		Status       string `json:"status"`
+		ThumbnailURL string `json:"thumbnailUrl"`
+		CreatedAt    string `json:"createdAt"`
+	}
+
+	ListDreamsResponse {
+		List     []DreamListItem `json:"list"`
+		Total    int             `json:"total"`
+		Page     int             `json:"page"`
+		PageSize int             `json:"pageSize"`
+	}
+
+	RetryDreamResponse {
+		DreamID string `json:"dreamId"`
+		TaskID  string `json:"taskId"`
+		Status  string `json:"status"`
+	}
+
+	InsightMetric {
+		Label string `json:"label"`
+		Value int    `json:"value"`
+	}
+
+	EmotionMetric {
+		Emotion string `json:"emotion"`
+		Ratio   int    `json:"ratio"`
+	}
+
+	LucidTool {
+		Name        string `json:"name"`
+		Description string `json:"description"`
+		Status      string `json:"status"`
+		Action      string `json:"action"`
+	}
+
+	DreamDashboardResponse {
+		GreetingTitle    string          `json:"greetingTitle"`
+		GreetingSubtitle string          `json:"greetingSubtitle"`
+		FeaturedDreamId  string          `json:"featuredDreamId"`
+		FeaturedDream    string          `json:"featuredDream"`
+		FeaturedImageUrl string          `json:"featuredImageUrl"`
+		FeaturedSummary  string          `json:"featuredSummary"`
+		InsightMetrics   []InsightMetric `json:"insightMetrics"`
+		EmotionMetrics   []EmotionMetric `json:"emotionMetrics"`
+		Suggestion       string          `json:"suggestion"`
+		Tools            []LucidTool     `json:"tools"`
+		Archive          []DreamListItem `json:"archive"`
+	}
+)
+
+@server (
+	prefix:     /api/v1
+	middleware: Auth
+)
+service dream-api {
+	@handler CreateDream
+	post /dreams (CreateDreamRequest) returns (CreateDreamResponse)
+
+	@handler GetDreamDetail
+	get /dreams/:dreamId (DreamIdPath) returns (DreamDetailResponse)
+
+	@handler GetDreamStatus
+	get /dreams/:dreamId/status (DreamIdPath) returns (DreamStatusResponse)
+
+	@handler ListDreams
+	get /dreams (ListDreamsRequest) returns (ListDreamsResponse)
+
+	@handler DeleteDream
+	delete /dreams/:dreamId (DreamIdPath) returns (OkResponse)
+
+	@handler RetryDream
+	post /dreams/:dreamId/retry (DreamIdPath) returns (RetryDreamResponse)
+
+	@handler GetDreamDashboard
+	get /dreams/dashboard returns (DreamDashboardResponse)
+}

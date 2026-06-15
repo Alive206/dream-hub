@@ -1,0 +1,10 @@
+syntax = "v1"
+
+info (
+	title:   "Dream Insight API"
+	desc:    "梦境解析服务 API 入口（仅 import，goctl 从此文件生成）"
+	author:  "men"
+	version: "v1"
+)
+
+import "dream.api"
